@@ -18,3 +18,7 @@
 ## Todo
 
 1. Script to set the correct account and project everytime before deploy.
+
+## Pull requests (PR)
+
+I welcome PR for improvement to the script or visual feedback. PR for new feature is of low priority.
