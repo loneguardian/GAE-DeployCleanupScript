@@ -8,8 +8,7 @@
             "dependsOrder": "sequence",
             "dependsOn": [
                 "deploy app",
-                "clean up app versions",
-                "clean up images"
+                "clean up deployment"
             ],
             "problemMatcher": []
         },
@@ -25,6 +24,13 @@
                 "cwd": "${workspaceFolder}"
             },
             "problemMatcher": []
+        },
+        {
+            "label": "clean up deployment",
+            "dependsOn" : [
+                "clean up app versions",
+                "clean up images"
+            ]
         },
         {
             "label": "clean up app versions",
