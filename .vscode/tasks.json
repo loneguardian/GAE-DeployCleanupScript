@@ -1,0 +1,105 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "deploy and clean up",
+            "dependsOrder": "sequence",
+            "dependsOn": [
+                "deploy app",
+                "clean up app versions",
+                "clean up images"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "deploy app",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-File",
+                "${workspaceFolder}/scripts/deployApp.ps1"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "clean up app versions",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-File",
+                "${workspaceFolder}/scripts/clearAppEngineVersions.ps1"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "clean up images",
+            "type": "shell",
+            "command": "pwsh",
+            "args": [
+                "-File",
+                "${workspaceFolder}/scripts/clearImage.ps1"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "gcloud login",
+            "type": "shell",
+            "command": "gcloud",
+            "args": [
+                "auth",
+                "login",
+                "user@gmail.com"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "gcloud set active login",
+            "type": "shell",
+            "command": "gcloud",
+            "args": [
+                "config",
+                "set",
+                "account",
+                "user@gmail.com"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "[deprecated] gcloud create service account token",
+            "type": "shell",
+            "command": "gcloud",
+            "args": [
+                "iam",
+                "service-accounts",
+                "keys",
+                "create",
+                "gcs-key.json",
+                "--service-account-name@project-id.iam.gserviceaccount.com"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "[deprecated] gcloud activate service account",
+            "type": "shell",
+            "command": "gcloud",
+            "args": [
+                "auth",
+                "activate-service-account",
+                "service-account-name@project-id.iam.gserviceaccount.com",
+                "--key-file=gcs-key.json"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
